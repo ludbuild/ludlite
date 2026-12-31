@@ -1,0 +1,65 @@
+{
+  "format": "ludlite/1",
+  "game": "harbor/1",
+  "seed": 42,
+  "tick": 2356,
+  "events": [
+    {
+      "tick": 0,
+      "name": "build",
+      "args": {
+        "slot": 0
+      }
+    },
+    {
+      "tick": 0,
+      "name": "build",
+      "args": {
+        "slot": 1
+      }
+    },
+    {
+      "tick": 0,
+      "name": "wave",
+      "args": {}
+    },
+    {
+      "tick": 614,
+      "name": "upgrade",
+      "args": {
+        "slot": 1
+      }
+    },
+    {
+      "tick": 614,
+      "name": "build",
+      "args": {
+        "slot": 2
+      }
+    },
+    {
+      "tick": 614,
+      "name": "wave",
+      "args": {}
+    },
+    {
+      "tick": 1488,
+      "name": "upgrade",
+      "args": {
+        "slot": 1
+      }
+    },
+    {
+      "tick": 1488,
+      "name": "upgrade",
+      "args": {
+        "slot": 2
+      }
+    },
+    {
+      "tick": 1488,
+      "name": "wave",
+      "args": {}
+    }
+  ]
+}

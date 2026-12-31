@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#111820">
+<title>{{title}}</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#111820;color:#edfaf4;font:15px/1.5 system-ui,"PingFang SC",sans-serif}
+main{max-width:min(96vw,140vh,1152px);margin:3vh auto;padding:0 8px}header,footer,nav{display:flex;align-items:center;justify-content:space-between;gap:10px}
+h1{font-size:21px}output{color:#f2d490;font-variant-numeric:tabular-nums}canvas{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:16px;touch-action:manipulation}
+footer{margin-top:12px;flex-wrap:wrap;color:#bbc8d5}p{margin:5px 0}button{user-select:none;touch-action:none;border:0;font:inherit;font-weight:650;font-size:15px;min-width:60px;padding:13px 17px;color:#eaf3f7;background:#2b3d4e;border-radius:10px;cursor:pointer}
+#action{background:#a4f0c8;color:#14372c}button:disabled{opacity:.6}button:active{transform:translateY(2px)}@media(max-width:580px){h1{font-size:17px}body{font-size:13px}nav{width:100%}button{flex:1;padding-inline:7px}}
+</style>
+<main>
+  <header><h1>{{title}}</h1><output></output></header>
+  <canvas tabindex="0" width="960" height="540" aria-label="{{title}}"></canvas>
+  <footer><p></p><nav>{{buttons}}<button id="action">跳跃</button><button id="reset">重开</button></nav></footer>
+</main>
+<script>/*LUDLITE*/</script>
+</html>

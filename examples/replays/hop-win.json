@@ -1,0 +1,26 @@
+{
+  "format": "ludlite/1",
+  "game": "hop/1",
+  "seed": 42,
+  "tick": 156,
+  "events": [
+    {
+      "tick": 0,
+      "name": "move",
+      "args": {
+        "direction": "right",
+        "down": true
+      }
+    },
+    {
+      "tick": 23,
+      "name": "jump",
+      "args": {}
+    },
+    {
+      "tick": 83,
+      "name": "jump",
+      "args": {}
+    }
+  ]
+}
