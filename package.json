@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "Tiny, replayable web game engine with an opt-in LudBuild playtest bridge.",
   "license": "MIT",
+  "repository": { "type": "git", "url": "git+https://github.com/ludbuild/ludlite.git" },
   "keywords": ["game-engine", "canvas", "2d", "replay", "ludbuild"],
   "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" },
   "type": "module",
@@ -26,8 +27,8 @@
     "README.md"
   ],
   "scripts": {
-    "prepack": "pnpm build",
-    "build": "pnpm check && tsc -p tsconfig.build.json && node scripts/build.mjs",
+    "prepare": "npm run build",
+    "build": "npm run check && tsc -p tsconfig.build.json && node scripts/build.mjs",
     "check": "tsc -p tsconfig.logic.json && tsc --noEmit && node scripts/check.mjs",
     "test": "pnpm build && node --test tests/*.test.mjs",
     "verify": "pnpm test",

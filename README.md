@@ -4,9 +4,15 @@ A small, dependency-free Web game runtime for deterministic play, replay and Lud
 
 LudLite 是面向 Web 小游戏的轻量 2D 引擎。游戏规则在 Node 和浏览器中共用，键鼠、触屏与试玩操作可以走同一套校验。
 
+## 安装
+
+推荐使用 [GitHub Release v0.1.0](https://github.com/ludbuild/ludlite/releases/tag/v0.1.0) 中的预编译包。包含 JS、类型声明和 MIT 许可，无运行时依赖。无需 npm 账号，也无需编译引擎。
+
 ```sh
-npm install @ludbuild/ludlite
+npm install https://github.com/ludbuild/ludlite/releases/download/v0.1.0/ludbuild-ludlite-0.1.0.tgz
 ```
+
+如需从源码安装，可以用 `npm install github:ludbuild/ludlite#v0.1.0`。此方式需要 Git、构建依赖和 npm 的安装脚本。两种方式的导入名都是 `@ludbuild/ludlite`。官方 Web 模板已附带同一版本，无需重复安装。
 
 ## 运行一局并重放
 
