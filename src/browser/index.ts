@@ -6,3 +6,5 @@ export { bindButtons, bindTargets } from "./input.js";
 export { surface, layer } from "./surface.js";
 export { saveSlot } from "./save.js";
 export { sprites, effects } from "./media.js";
+export { mountGame } from "./preview.js";
+export type { PreviewCommand } from "./preview.js";
