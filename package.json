@@ -2,13 +2,16 @@
   "name": "@ludbuild/ludlite",
   "version": "0.1.0",
   "description": "Tiny, replayable web game engine with an opt-in LudBuild playtest bridge.",
-  "private": true,
+  "license": "MIT",
+  "keywords": ["game-engine", "canvas", "2d", "replay", "ludbuild"],
+  "publishConfig": { "access": "public", "registry": "https://registry.npmjs.org/" },
   "type": "module",
   "sideEffects": false,
   "packageManager": "pnpm@10.15.1",
   "engines": {
     "node": ">=22.14"
   },
+  "types": "./dist/core/index.d.ts",
   "exports": {
     ".": "./dist/core/index.js",
     "./browser": "./dist/browser/index.js",
@@ -19,7 +22,7 @@
     "dist/browser",
     "dist/canvas",
     "dist/ludlite.js",
-    "dist/lud-canvas.ts",
+    "THIRD_PARTY_NOTICES.md",
     "README.md"
   ],
   "scripts": {

@@ -2,13 +2,8 @@ import { flag, integer } from "../core/index.js";
 import type { Action, Input } from "../core/index.js";
 import { parse } from "../core/commands.js";
 import type { Player } from "./player.js";
-
-const reserved = {
-  observe: "Read game state without advancing time",
-  pause: "Set paused (boolean)",
-  advance: "Advance 1..600 ticks while paused (ticks)",
-  restart: "Restart with seed (integer, 0..4294967295)",
-};
+import { previewBridge } from "./preview.js";
+import type { PreviewCommand } from "./preview.js";
 
 export type Feel = {
   getSchema(): object;
@@ -33,40 +28,28 @@ export function attachPreview<S, A extends Record<string, Action<S>>>(
   if (player.disposed || host.__ludBridge || host.__ludTest || (feel && host.__ludFeel))
     throw new Error("Dispose the previous preview first");
   const { session } = player;
-  const actions: Record<string, string> = { ...reserved };
-  for (const [name, action] of Object.entries(session.game.actions)) {
-    if (name in actions) throw new Error("Reserved preview action: " + name);
-    actions[name] = action.help;
-  }
-  function observe() {
-    return structuredClone({ ...session.observe(), paused: player.paused });
-  }
-  function invoke(name: string, args: unknown = {}) {
-    if (!Object.hasOwn(actions, name)) throw new Error("Unknown preview action");
-    if (name === "observe") {
-      parse({}, args);
-      return observe();
-    }
-    const before = observe();
-    let result: object;
-    if (name === "pause") {
-      result = player.pause(parse({ paused: flag }, args).paused);
-    } else if (name === "advance") {
-      result = { ticks: player.advance(parse({ ticks: integer(1, 600) }, args).ticks) };
-    } else if (name === "restart") {
+  const commands: Record<string, PreviewCommand> = {
+    pause: ["Set paused (boolean)", ["paused"], args => player.pause(parse({ paused: flag }, args).paused)],
+    advance: ["Advance 1..600 ticks while paused (ticks)", ["ticks"], args => ({
+      ticks: player.advance(parse({ ticks: integer(1, 600) }, args).ticks),
+    })],
+    restart: ["Restart with seed (integer, 0..4294967295)", ["seed"], args => {
       const { seed } = parse({ seed: integer(0, 0xffffffff) }, args);
       player.reset(seed);
-      result = { seed };
-    } else {
-      if (!player.send(name, args as Input<A[string]["fields"]>))
-        throw new Error(player.paused ? "Resume before sending actions" : "Action rejected by game rules");
-      result = { ok: true };
-    }
-    return { before, after: observe(), result };
+      return { seed };
+    }],
+  };
+  for (const [name, action] of Object.entries(session.game.actions)) {
+    if (name in commands) throw new Error("Reserved preview action: " + name);
+    commands[name] = [action.help, Object.keys(action.fields), args => {
+      if (player.paused) throw new Error("Resume before sending actions");
+      return player.send(name, args as Input<A[string]["fields"]>) && { ok: true };
+    }];
   }
-  const bridge = { version: 1, actions: Object.freeze(actions), invoke };
+  const observe = () => ({ ...session.observe(), paused: player.paused });
+  const bridge = previewBridge(observe, commands);
   const pause = (value: unknown) => player.pause(flag(value));
-  const diagnostics = () => ({ ...observe(), timing: player.stats() });
+  const diagnostics = () => ({ ...structuredClone(observe()), timing: player.stats() });
   const test = {
     diagnostics, getDiagnostics: diagnostics, setPaused: pause, setPausedForScreenshot: pause,
     setDebugUiVisible: setDebugUiVisible && ((value: unknown) => {
